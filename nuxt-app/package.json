@@ -8,15 +8,14 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.98",
     "@iconify-json/simple-icons": "^1.2.74",
     "@nuxt/ui": "^4.5.1",
-    "@pinia/nuxt": "^0.11.3",
     "nuxt": "^4.4.2",
-    "pinia": "^3.0.4",
     "tailwindcss": "^4.2.1"
   },
   "devDependencies": {

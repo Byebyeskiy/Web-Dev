@@ -1,15 +1,15 @@
-export default defineEventHandler(async (event) => {
-  const body = await readBody(event)
+import { confirmCheckout } from '#shared/subscription'
 
-  if (!body.fullName || !body.cardNumber || !body.expiry || !body.cvc) {
+export default defineEventHandler(async (event) => {
+  const body = await readBody<{ planId?: unknown, acknowledged?: unknown }>(event)
+  const receipt = confirmCheckout(body?.planId, body?.acknowledged)
+
+  if (!receipt) {
     throw createError({
       statusCode: 400,
-      data: { message: 'Please fill in all required billing fields.' }
+      statusMessage: 'Select a demo plan and confirm the simulation.'
     })
   }
 
-  return {
-    success: true,
-    message: 'Subscription created successfully.'
-  }
+  return receipt
 })
