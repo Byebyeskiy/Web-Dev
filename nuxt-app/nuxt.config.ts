@@ -2,8 +2,7 @@
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/ui',
-    '@pinia/nuxt'
+    '@nuxt/ui'
   ],
 
   devtools: {
@@ -13,7 +12,9 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { prerender: true },
+    '/products': { prerender: true },
+    '/checkout': { prerender: true }
   },
 
   compatibilityDate: '2025-01-15',
